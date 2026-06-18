@@ -162,6 +162,43 @@
     /* === FOOTER === */
     .footer{text-align:center;padding:24px;color:var(--sub);font-size:12px;border-top:1px solid var(--border);margin-top:32px}
 
+    /* === FAVORITE BUTTON === */
+    .fav-btn{position:absolute;top:6px;right:6px;border:none;background:none;cursor:pointer;font-size:18px;line-height:1;color:#cbd5e1;padding:2px;transition:.15s;z-index:2}
+    .fav-btn:hover{transform:scale(1.18)}
+    .fav-btn.active{color:#f59e0b}
+
+    /* === TOOLBAR (view toggle) === */
+    .toolbar{max-width:1200px;margin:0 auto;padding:14px 20px 0;display:flex;justify-content:flex-end}
+    .toolbar.hidden{display:none}
+    .view-toggle{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+    .view-toggle .vt{border:none;background:none;padding:6px 13px;font-size:15px;cursor:pointer;color:var(--sub);transition:.15s;line-height:1}
+    .view-toggle .vt:hover{color:var(--text)}
+    .view-toggle .vt.active{background:var(--primary);color:#fff}
+
+    /* === POPULAR BAR === */
+    .popular-bar{max-width:1200px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .popular-bar.hidden{display:none}
+    .popular-label{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap}
+    .popular-chips{display:flex;gap:8px;flex-wrap:wrap}
+    .pop-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:#fff;border:1px solid var(--border);border-radius:50px;font-size:12px;font-weight:600;color:var(--primary);text-decoration:none;transition:.15s}
+    .pop-chip:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .pop-chip .rank{font-size:11px;color:var(--sub)}
+    .pop-chip:hover .rank{color:rgba(255,255,255,.8)}
+
+    /* === LIST VIEW === */
+    body.view-list .card-grid{grid-template-columns:1fr;gap:8px}
+    body.view-list .company-card{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:10px 16px 10px 24px;gap:14px}
+    body.view-list .browser-dot{top:50%;left:8px;transform:translateY(-50%)}
+    body.view-list .fav-btn{top:50%;right:10px;transform:translateY(-50%)}
+    body.view-list .fav-btn:hover{transform:translateY(-50%) scale(1.18)}
+    body.view-list .card-logo{width:96px;height:40px;margin-bottom:0;flex-shrink:0;justify-content:flex-start;overflow:hidden}
+    body.view-list .card-logo img{max-height:32px;max-width:92px}
+    body.view-list .card-name{margin-bottom:0;font-size:14px;min-width:90px}
+    body.view-list .card-phone{margin-bottom:0}
+    body.view-list .card-link{margin-left:auto;margin-right:24px}
+    body.view-list .more-btn{margin-top:0}
+    body.view-list .card-detail{flex-basis:100%;order:10;margin-top:6px;padding-top:8px}
+
     /* === RESPONSIVE === */
     @media(max-width:640px){
       .header-links{display:none}
@@ -209,6 +246,7 @@
     <button class="tab" data-tab="life" onclick="switchTab('life')">생명보험 <span class="badge">21</span></button>
     <button class="tab" data-tab="mutual" onclick="switchTab('mutual')">공제조합 <span class="badge">5</span></button>
     <button class="tab" data-tab="digital" onclick="switchTab('digital')">디지털/기타 <span class="badge">6</span></button>
+    <button class="tab" data-tab="fav" onclick="switchTab('fav')">&#11088; 즐겨찾기 <span class="badge" id="favBadge">0</span></button>
     <button class="tab" data-tab="claims" onclick="switchTab('claims')">&#128209; 청구서</button>
     <button class="tab" data-tab="calc" onclick="switchTab('calc')">&#129518; 계산기</button>
     <button class="tab" data-tab="auto" onclick="switchTab('auto')">&#128664; 자동차</button>
@@ -217,7 +255,20 @@
   </div>
 </nav>
 
+<div class="popular-bar hidden" id="popularBar">
+  <span class="popular-label">&#128293; 자주 쓰는 전산</span>
+  <div class="popular-chips" id="popularChips"></div>
+</div>
+
+<div class="toolbar hidden" id="toolbar">
+  <div class="view-toggle">
+    <button class="vt active" data-view="grid" onclick="setView('grid')" title="그리드 보기">&#9638;</button>
+    <button class="vt" data-view="list" onclick="setView('list')" title="리스트 보기">&#9636;</button>
+  </div>
+</div>
+
 <main class="main">
+  <div class="section" id="sec-fav"><div class="card-grid" id="grid-fav"></div><div class="no-results" id="nr-fav"><p>&#11088; 별표를 눌러 자주 쓰는 보험사를 즐겨찾기에 담아보세요</p></div></div>
   <div class="section active" id="sec-damage"><div class="card-grid" id="grid-damage"></div><div class="no-results" id="nr-damage"><p>검색 결과가 없습니다</p></div></div>
   <div class="section" id="sec-life"><div class="card-grid" id="grid-life"></div><div class="no-results" id="nr-life"><p>검색 결과가 없습니다</p></div></div>
   <div class="section" id="sec-mutual"><div class="card-grid" id="grid-mutual"></div><div class="no-results" id="nr-mutual"><p>검색 결과가 없습니다</p></div></div>
@@ -505,23 +556,41 @@ const PET_CLAIMS = [
   {n:"현대해상 펫보험",u:"claim-forms/hyundai-pet.pdf",i:"&#128054;"},
 ];
 
+// ====== 초성 검색 ======
+const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function getCho(s) {
+  let r = '';
+  for (const ch of s) {
+    const code = ch.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) r += CHO[Math.floor((code - 0xAC00) / 588)];
+    else r += ch;
+  }
+  return r;
+}
+
+// ====== 즐겨찾기 / 자주쓰는 전산 상태 ======
+let FAVS = JSON.parse(localStorage.getItem('az_favs') || '[]');
+function saveFavs() { localStorage.setItem('az_favs', JSON.stringify(FAVS)); }
+
 // ====== RENDER ======
-function renderCard(d, i) {
+function renderCard(d) {
   const bc = d.b === 'edge' ? 'edge' : 'chrome';
   const lc = d.b === 'edge' ? 'edge-link' : 'chrome-link';
   const bLabel = d.b === 'edge' ? 'Edge' : 'Chrome';
   const pdfLabel = d.pdfLabel || '청구서 PDF';
-  return `<div class="company-card" id="card-${i}" data-name="${d.n}" data-cat="${d.c}">
+  const fav = FAVS.includes(d.n);
+  return `<div class="company-card" data-name="${d.n}" data-cho="${getCho(d.n).toLowerCase()}" data-cat="${d.c}">
     <div class="browser-dot ${bc}" title="${bLabel} 전용"></div>
+    <button class="fav-btn ${fav ? 'active' : ''}" data-fav-name="${d.n}" onclick="event.stopPropagation();toggleFav('${d.n}')" title="즐겨찾기">${fav ? '★' : '☆'}</button>
     <div class="card-logo">
       <img src="${d.logo}" alt="${d.n}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=fallback>${d.n}</div>'">
     </div>
     <div class="card-name">${d.n}</div>
     <div class="card-phone">${d.tel}</div>
-    <a class="card-link ${lc}" href="${d.l}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+    <a class="card-link ${lc}" href="${d.l}" target="_blank" rel="noopener" onclick="event.stopPropagation();trackClick('${d.n}')">
       ${bLabel}로 열기 &#8594;
     </a>
-    <button class="more-btn" onclick="event.stopPropagation();toggleCard(${i})" title="상세정보">&#8943;</button>
+    <button class="more-btn" onclick="event.stopPropagation();this.closest('.company-card').classList.toggle('open')" title="상세정보">&#8943;</button>
     <div class="card-detail">
       ${d.incall && d.incall !== '-' ? `<div class="detail-row"><span class="detail-label">인콜모니터링</span><span class="detail-value">${d.incall}</span></div>` : ''}
       ${d.help && d.help !== '-' ? `<div class="detail-row"><span class="detail-label">전산헬프데스크</span><span class="detail-value">${d.help}</span></div>` : ''}
@@ -551,8 +620,69 @@ function renderClaimCard(d) {
   </a>`;
 }
 
-function toggleCard(i) {
-  document.getElementById('card-' + i).classList.toggle('open');
+// ====== 즐겨찾기 ======
+function toggleFav(name) {
+  const idx = FAVS.indexOf(name);
+  if (idx >= 0) FAVS.splice(idx, 1); else FAVS.push(name);
+  saveFavs();
+  const on = FAVS.includes(name);
+  document.querySelectorAll('.fav-btn').forEach(b => {
+    if (b.dataset.favName === name) {
+      b.classList.toggle('active', on);
+      b.textContent = on ? '★' : '☆';
+    }
+  });
+  renderFav();
+  updateFavBadge();
+}
+function updateFavBadge() {
+  document.getElementById('favBadge').textContent = FAVS.length;
+}
+function renderFav() {
+  const grid = document.getElementById('grid-fav');
+  const nr = document.getElementById('nr-fav');
+  const favCards = C.filter(d => FAVS.includes(d.n));
+  grid.innerHTML = favCards.map(renderCard).join('');
+  nr.classList.toggle('show', favCards.length === 0);
+  if (currentTab === 'fav') filter();
+}
+
+// ====== 자주 쓰는 전산 (로컬 클릭 집계) ======
+function trackClick(name) {
+  const clicks = JSON.parse(localStorage.getItem('az_clicks') || '{}');
+  clicks[name] = (clicks[name] || 0) + 1;
+  localStorage.setItem('az_clicks', JSON.stringify(clicks));
+  renderPopular();
+}
+function renderPopular() {
+  const clicks = JSON.parse(localStorage.getItem('az_clicks') || '{}');
+  const top = Object.entries(clicks)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([name]) => C.find(d => d.n === name))
+    .filter(Boolean);
+  const chips = document.getElementById('popularChips');
+  chips.innerHTML = top.map((d, i) =>
+    `<a class="pop-chip" href="${d.l}" target="_blank" rel="noopener" onclick="trackClick('${d.n}')"><span class="rank">${i + 1}</span> ${d.n}</a>`
+  ).join('');
+  hasPopular = top.length > 0;
+  updateChrome();
+}
+
+// ====== 그리드 / 리스트 보기 ======
+function setView(v) {
+  document.body.classList.toggle('view-list', v === 'list');
+  localStorage.setItem('az_view', v);
+  document.querySelectorAll('.vt').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+}
+
+// ====== 상단 바(자주쓰는/뷰토글) 표시 제어 ======
+const COMPANY_TABS = ['fav', 'damage', 'life', 'mutual', 'digital'];
+let hasPopular = false;
+function updateChrome() {
+  const isCompany = COMPANY_TABS.includes(currentTab);
+  document.getElementById('toolbar').classList.toggle('hidden', !isCompany);
+  document.getElementById('popularBar').classList.toggle('hidden', !(isCompany && hasPopular));
 }
 
 // ====== TABS ======
@@ -561,6 +691,8 @@ function switchTab(tab) {
   currentTab = tab;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
+  if (tab === 'fav') renderFav();
+  updateChrome();
   filter();
 }
 
@@ -568,16 +700,24 @@ function switchTab(tab) {
 document.getElementById('search').addEventListener('input', filter);
 function filter() {
   const q = document.getElementById('search').value.trim().toLowerCase();
-  ['damage','life','mutual','digital'].forEach(cat => {
+  ['fav','damage','life','mutual','digital'].forEach(cat => {
     const grid = document.getElementById('grid-' + cat);
     const nr = document.getElementById('nr-' + cat);
     let vis = 0;
     grid.querySelectorAll('.company-card').forEach(c => {
-      const match = !q || c.dataset.name.toLowerCase().includes(q);
+      const match = !q || c.dataset.name.toLowerCase().includes(q) || (c.dataset.cho || '').includes(q);
       c.style.display = match ? '' : 'none';
       if (match) vis++;
     });
-    nr.classList.toggle('show', vis === 0 && q.length > 0);
+    if (cat === 'fav') {
+      // 즐겨찾기 탭: 검색결과 0이고 즐겨찾기가 비었으면 안내, 검색 중 0이면 결과없음
+      nr.classList.toggle('show', vis === 0);
+      nr.querySelector('p').textContent = (FAVS.length === 0)
+        ? '⭐ 별표를 눌러 자주 쓰는 보험사를 즐겨찾기에 담아보세요'
+        : '검색 결과가 없습니다';
+    } else {
+      nr.classList.toggle('show', vis === 0 && q.length > 0);
+    }
   });
   // Auto-switch tab if no results in current (보험사 탭 내에서만)
   const companyTabs = ['damage','life','mutual','digital'];
@@ -600,9 +740,16 @@ window.addEventListener('scroll', () => {
 
 // ====== INIT ======
 ['damage','life','mutual','digital'].forEach(cat => {
-  document.getElementById('grid-' + cat).innerHTML = C.filter(d => d.c === cat).map((d,i) => renderCard(d, C.indexOf(d))).join('');
+  document.getElementById('grid-' + cat).innerHTML = C.filter(d => d.c === cat).map(renderCard).join('');
 });
 document.getElementById('grid-links').innerHTML = LINKS.map(renderLinkCard).join('');
+
+// 즐겨찾기 · 자주쓰는 전산 · 보기모드 초기화
+updateFavBadge();
+renderFav();
+renderPopular();
+setView(localStorage.getItem('az_view') || 'grid');
+updateChrome();
 
 // 청구서 PDF 섹션 렌더링
 document.getElementById('grid-claims-damage').innerHTML =
