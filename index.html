@@ -162,6 +162,17 @@
     /* === FOOTER === */
     .footer{text-align:center;padding:24px;color:var(--sub);font-size:12px;border-top:1px solid var(--border);margin-top:32px}
 
+    /* === CARD DETAIL EXTRAS === */
+    .mail-head{align-items:center}
+    .copy-btn{border:1px solid var(--border);background:#fff;color:var(--primary);font-size:11px;font-weight:600;padding:2px 9px;border-radius:6px;cursor:pointer;transition:.15s;white-space:nowrap}
+    .copy-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .copy-btn.copied{background:var(--chrome);color:#fff;border-color:var(--chrome)}
+    .mail-addr{font-size:11px;color:var(--sub);line-height:1.45;margin:2px 0 6px;word-break:keep-all}
+    .detail-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+    .detail-actions .pdf-btn{margin-top:0}
+    .terms-btn{background:#ede9fe;color:#6d28d9}
+    .terms-btn:hover{background:#7c3aed;color:#fff}
+
     /* === FAVORITE BUTTON === */
     .fav-btn{position:absolute;top:6px;right:6px;border:none;background:none;cursor:pointer;font-size:18px;line-height:1;color:#cbd5e1;padding:2px;transition:.15s;z-index:2}
     .fav-btn:hover{transform:scale(1.18)}
@@ -517,6 +528,223 @@ const C = [
    tel:"1588-4770",incall:"-",help:"-",fax:"-"},
 ];
 
+const DETAIL = {
+  "삼성화재": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 영등포구 영등포로5길 19, 동아프라임밸리 504호 삼성화재 장기보험접수팀 (07275)",
+    "terms": "https://www.samsungfire.com/page/VH.REIF0011.do"
+  },
+  "메리츠화재": {
+    "cardpay": "초회, 계속분",
+    "mail": "경기 부천시 원미구 송내대로 80, 메리츠화재빌딩 6층 사고접수파트 (14623)",
+    "terms": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/"
+  },
+  "DB손해보험": {
+    "cardpay": "초회, 계속분",
+    "mail": "전북 전주시 완산구 서원로 99, 전주우체국 사서함 15호 DB손해보험 사고접수팀 (54966)",
+    "terms": "https://www.idbins.com/FWMAIV1534.do"
+  },
+  "KB손해보험": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 마포구 양화로 19, (합정동) KB손해보험 합정빌딩 19층 인보험사고접수센터 (04027)",
+    "terms": "https://www.kbinsure.co.kr/CG802030001.ec"
+  },
+  "현대해상": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 영등포구 국회대로 543, (당산동4가) 동양타워빌딩 7층 (07219)",
+    "terms": "https://www.hi.co.kr/serviceAction.do?view=bin/PA/03/HHPA03010M#none"
+  },
+  "한화손해보험": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 영등포구 은행로 30, 한화손해보험 장기보험심사팀 (사고보험금 접수담당자) (07327)",
+    "terms": "https://www.hwgeneralins.com/notice/ir/product-ing01.do"
+  },
+  "롯데손해보험": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 용산구 원효로90길 11, 용산더프라임빌딩 업무동 20층 롯데손해보험 장기사고접수파트(04315)",
+    "terms": "https://lotteins.co.kr/web/C/D/H/cdh190.jsp"
+  },
+  "흥국화재": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울시 영등포구 버드나루로 2길 7, 흥국생명빌딩 9층 접수담당자 (07254)",
+    "terms": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do"
+  },
+  "하나손해보험": {
+    "cardpay": "초회",
+    "mail": "서울 종로구 창경궁로 158, (인의동) 하나손해보험 보상팀 (03137)",
+    "terms": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct"
+  },
+  "NH농협손해보험": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 서대문구 경기대로58, 경기빌딩 503호 농협손해보험 사고접수팀 (03736)",
+    "terms": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire"
+  },
+  "AIG손해보험": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 영등포구 국제금융로 10, Two IFC 26층 AIG손해보험 보상본부 (07326)",
+    "terms": "https://www.aig.co.kr/wo/dpwot001.html?menuId=MS702"
+  },
+  "예별손해보험": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 영등포구 문래북로 56, 하스오토메이션코리아빌딩 6층 예별손해보험㈜ 장기보험금접수센터 (07294)",
+    "terms": "https://www.yebyeol.co.kr/PB031210DM.scp?menuId=MN0803006"
+  },
+  "라이나손해보험": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 종로구 종로6, 광화문 우체국 사서함 386(서린동) (03187)",
+    "terms": "https://www.chubb.com/kr-kr/disclosure/product.html"
+  },
+  "한화생명": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 마포구 마포대로 155, LG마포빌딩 3층 한화생명 사고보험금 우편청구 심사 담당자 (04143)",
+    "terms": "https://www.hanwhalife.com/main/disclosure/goods/disclosurenotice/DF_GDDN000_P10000.do?MENU_ID1=DF_GDGL000"
+  },
+  "동양생명": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 영등포구 선유로49길 23, 아이에스비즈타워 2차 12층 동양생명 보험심사팀 (07208)",
+    "terms": "https://pbano.myangel.co.kr/paging/WE_AC_WEPAAP020100L"
+  },
+  "교보생명": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 영등포구 영등포로 96, 교보생명빌딩 6층, 교보생명 사고보험금 우편청구 담당자 (07291)",
+    "terms": "https://www.kyobo.com/dgt/web/product-official/all-product/search"
+  },
+  "삼성생명": {
+    "cardpay": "계속분",
+    "mail": "부산우체국 사서함 189호 삼성생명 사고보험금 접수담당자",
+    "terms": "https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M"
+  },
+  "라이나생명": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 종로구 삼봉로 48, (청진동 188) 라이나타워 보험금 담당자 (03156)",
+    "terms": "https://www.chubb.com/kr-kr/disclosure/product.html"
+  },
+  "KDB생명": {
+    "cardpay": "해당사항 없음",
+    "mail": "광주 서구 천변좌로 268, KDB생명빌딩 15층 사고보험금 우편청구 담당자 (61925)",
+    "terms": "https://www.kdblife.co.kr/ajax.do?scrId=HDLMA002M02P"
+  },
+  "iM라이프": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울특별시 영등포구 양산로 91 리드원지식산업센터 3층 310호 iM라이프생명보험 보험금 접수센터 (07261)",
+    "terms": "https://www.imlifeins.co.kr/BA/BA_A020.do"
+  },
+  "미래에셋생명": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 영등포구 선유로 49길 23, 아이에스비즈타워 13층 미래에셋생명 보험금 접수 담당자 (07208)",
+    "terms": "https://life.miraeasset.com/micro/disclosure/product/PC-HO-080301-000000.do"
+  },
+  "신한라이프": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 중구 소공로 70, 서울중앙우체국 사서함 160호 신한라이프 보험금접수 담당자 (04535)",
+    "terms": "https://www.shinhanlife.co.kr/hp/cdhi0040t01.do"
+  },
+  "KB라이프": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 영등포구 국제금융로 2길 28, KB금융타워 15층 보험금심사팀 (07325)",
+    "terms": "https://www.kblife.co.kr/customer-common/productList.do"
+  },
+  "DB생명": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 성동구 아차산로 17길 48, SK V1 401호 DB생명 보험금 접수 담당자 (04799)",
+    "terms": "https://www.idblife.com/notice/product/sale"
+  },
+  "하나생명": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 중구 을지로 66, 하나생명 보험금 접수담당자 (04538)",
+    "terms": "https://hanalife.co.kr/anm/product/allProduct.do?status=on"
+  },
+  "흥국생명": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 영등포구 버드나루로2길 7, 2층 흥국생명 사고접수센터 (07254)",
+    "terms": "https://www.heungkuklife.co.kr/front/public/saleProduct.do?searchFlgSale=Y"
+  },
+  "ABL생명": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 종로구 종로 400, 8층 (숭인동, ABL타워) 사고보험금 담당자 (03116)",
+    "terms": "https://www.abllife.co.kr/st/pban/prdtPban/whlPrdt/whlPrdt1/whlPrdt11?page=index"
+  },
+  "NH농협생명": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 마포구 마포대로 89, 서울마포우체국 사서함 13호 NH농협생명 지급심사 정보입력팀(다스카) (04156)",
+    "terms": "https://www.nhlife.co.kr/ho/on/HOON0004M00.nhl"
+  },
+  "메트라이프": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 강남구 테헤란로 316, 메트라이프타워 클레임서비스팀 (06211)",
+    "terms": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do"
+  },
+  "처브라이프": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 중구 세종대로 39, 10층 (남대문로4가, 대한상공회의소빌딩) 처브라이프생명 보험금지급팀 (04524)",
+    "terms": "https://www.chubblife.co.kr/front/official/sale/list.do"
+  },
+  "푸본현대생명": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 영등포구 여의나루로 57, 푸본현대생명 보험금팀 (07327)",
+    "terms": "https://www.fubonhyundai.com/#CUSI150102010101"
+  },
+  "BNP파리바카디프": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 영등포구 국회대로 612, 7층 또는 11층 BNP파리바카디프생명 보험금 담당자 (07258)",
+    "terms": "https://www.cardif.co.kr/disclosure/papag101.do"
+  },
+  "AIA생명": {
+    "cardpay": "초회, 계속분",
+    "mail": "서울 중구 통일로 2길 16 (순화동 216) AIA타워 25층 AIA생명 보험금팀 (04511)",
+    "terms": "https://mypage.aia.co.kr/AIAHomepage/disclosure/our-products/selling/individual.do"
+  },
+  "더케이(교직원공제회)": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울특별시 영등포구 여의나루로 50, The-K한국교직원공제회 보험사업부 심사지원팀 (07328)",
+    "terms": "https://www.ktcu.or.kr/PPW-FIC-800301"
+  },
+  "수협공제": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 영등포구 은행로 54, 수협재단빌딩 (공제보상실 앞) (07241)",
+    "terms": "https://www.suhyup-bank.com/"
+  },
+  "신협공제": {
+    "cardpay": "해당사항 없음",
+    "mail": "대전 서구 한밭대로 745, 신협중앙회 17층 고객지원센터 보상지원 담당자 (35209)",
+    "terms": "https://openbank.cu.co.kr/?sub=6000"
+  },
+  "우체국보험": {
+    "cardpay": "해당사항 없음",
+    "mail": "우편 청구 : 관할 우체국",
+    "terms": "https://epostlife.go.kr/ASISDM00AT.do"
+  },
+  "AXA손해보험": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울 용산구 한강대로 71길 4, (갈월동) 한진중공업빌딩 10층 AXA손해보험㈜  (04322)",
+    "terms": "https://www.axa.co.kr/AsianPlatformInternet/html/axacms/common/intro/disclosure/insurance/index.html"
+  },
+  "캐롯손해보험": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울특별시 중구 을지로2가 203 파인에비뉴 B동 20층 캐롯손해보험 디지털보험운영팀 (04551)",
+    "terms": "https://www.carrotins.com/desktop/disclosure/sale/?afcDtFlgcd"
+  },
+  "하나원데이손해보험": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울특별시 종로구 종로 19, 9층 (종로1가, 하나손해보험) 보상접수담당자 (03161)",
+    "terms": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct"
+  },
+  "카카오페이손해보험": {
+    "cardpay": "해당사항 없음",
+    "terms": "https://kakaopayinscorp.co.kr/disclosure/goods?code=goods_list"
+  },
+  "신한EZ손해보험": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울시 중구 남대문로 113 DB다동빌딩 4층 신한EZ손해보험 손해사정팀 (04522)",
+    "terms": "https://www.shinhanez.co.kr/static/pub/PUB2000T021.html"
+  },
+  "교보라이프플래닛": {
+    "cardpay": "해당사항 없음",
+    "mail": "서울특별시 용산구 한강대로 35, 5층 교보라이프플래닛생명보험(주) 사고보험금 담당자 (04379)",
+    "terms": "https://www.lifeplanet.co.kr/disclosure/good/HPDA01S0.dev"
+  }
+};
+
 const LINKS = [
   {n:"모든 전산 한눈에",u:"http://www.gasupport.co.kr/Gasys/mega/inc/pop_insuCon.asp",i:"&#128187;"},
   {n:"보험 원수사 전산매뉴얼",u:"https://drive.google.com/drive/folders/1Ia276-4vJ9eOw3OFvGiVyiGboObxXH61",i:"&#128218;"},
@@ -567,10 +795,26 @@ function getCho(s) {
   }
   return r;
 }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
 
 // ====== 즐겨찾기 / 자주쓰는 전산 상태 ======
 let FAVS = JSON.parse(localStorage.getItem('az_favs') || '[]');
 function saveFavs() { localStorage.setItem('az_favs', JSON.stringify(FAVS)); }
+
+// ====== 등기우편 주소 복사 ======
+function copyAddr(btn) {
+  const t = btn.dataset.copy || '';
+  const done = () => { const o = btn.textContent; btn.textContent = '복사됨!'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = o; btn.classList.remove('copied'); }, 1200); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done).catch(() => { fallbackCopy(t); done(); });
+  } else { fallbackCopy(t); done(); }
+}
+function fallbackCopy(t) {
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
 
 // ====== RENDER ======
 function renderCard(d) {
@@ -579,6 +823,7 @@ function renderCard(d) {
   const bLabel = d.b === 'edge' ? 'Edge' : 'Chrome';
   const pdfLabel = d.pdfLabel || '청구서 PDF';
   const fav = FAVS.includes(d.n);
+  const det = DETAIL[d.n] || {};
   return `<div class="company-card" data-name="${d.n}" data-cho="${getCho(d.n).toLowerCase()}" data-cat="${d.c}">
     <div class="browser-dot ${bc}" title="${bLabel} 전용"></div>
     <button class="fav-btn ${fav ? 'active' : ''}" data-fav-name="${d.n}" onclick="event.stopPropagation();toggleFav('${d.n}')" title="즐겨찾기">${fav ? '★' : '☆'}</button>
@@ -595,7 +840,12 @@ function renderCard(d) {
       ${d.incall && d.incall !== '-' ? `<div class="detail-row"><span class="detail-label">인콜모니터링</span><span class="detail-value">${d.incall}</span></div>` : ''}
       ${d.help && d.help !== '-' ? `<div class="detail-row"><span class="detail-label">전산헬프데스크</span><span class="detail-value">${d.help}</span></div>` : ''}
       ${d.fax && d.fax !== '-' ? `<div class="detail-row"><span class="detail-label">팩스</span><span class="detail-value">${d.fax}</span></div>` : ''}
-      ${d.pdf ? `<a class="pdf-btn" href="${d.pdf}" target="_blank" rel="noopener" onclick="event.stopPropagation()">&#128209; ${pdfLabel}</a>` : ''}
+      ${det.cardpay ? `<div class="detail-row"><span class="detail-label">카드납</span><span class="detail-value">${det.cardpay}</span></div>` : ''}
+      ${det.mail ? `<div class="detail-row mail-head"><span class="detail-label">등기우편</span><button class="copy-btn" data-copy="${esc(det.mail)}" onclick="event.stopPropagation();copyAddr(this)">복사</button></div><div class="mail-addr">${det.mail}</div>` : ''}
+      <div class="detail-actions">
+        ${d.pdf ? `<a class="pdf-btn" href="${d.pdf}" target="_blank" rel="noopener" onclick="event.stopPropagation()">&#128209; ${pdfLabel}</a>` : ''}
+        ${det.terms ? `<a class="pdf-btn terms-btn" href="${det.terms}" target="_blank" rel="noopener" onclick="event.stopPropagation()">&#128203; 약관</a>` : ''}
+      </div>
     </div>
   </div>`;
 }
