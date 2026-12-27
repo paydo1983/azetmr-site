@@ -818,6 +818,10 @@ render();
 renderPopular();
 
 // ====== 보험나이 계산기 ======
+// Local calendar date; toISOString() would shift it to UTC (one day early in Korea)
+function localYmd(d) {
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+}
 function calculateInsuranceAge() {
   const birthStr = document.getElementById('birthInput').value;
   const baseStr = document.getElementById('baseInput').value;
@@ -832,8 +836,8 @@ function calculateInsuranceAge() {
     return;
   }
 
-  const birth = new Date(birthStr);
-  const base = new Date(baseStr);
+  const birth = new Date(birthStr + 'T00:00');
+  const base = new Date(baseStr + 'T00:00');
   if (base < birth) {
     ageEl.textContent = '-';
     detailEl.textContent = '기준일이 생년월일보다 이전입니다';
@@ -869,13 +873,12 @@ function calculateInsuranceAge() {
     ? `만 ${age}세 · 직전 생일로부터 6개월 이상 경과 → +1`
     : `만 ${age}세 · 직전 생일로부터 6개월 미만 → 그대로`;
 
-  const fmt = (d) => d.toISOString().split('T')[0];
   extraEl.innerHTML = `
     <strong>계산 근거</strong><br>
     · 만 나이: <strong>${age}세</strong><br>
-    · 직전 생일: ${fmt(lastBirth)}<br>
-    · 6개월 기준일: ${fmt(sixMonthMark)}<br>
-    · 다음 생일: ${fmt(nextBirth)}<br>
+    · 직전 생일: ${localYmd(lastBirth)}<br>
+    · 6개월 기준일: ${localYmd(sixMonthMark)}<br>
+    · 다음 생일: ${localYmd(nextBirth)}<br>
     · 직전 생일로부터 경과: <strong>${daysPassed}일</strong><br>
     · 다음 생일까지 남은: ${daysLeft}일<br>
     · 판정: ${sixMonthPassed ? '경과일 ≥ 6개월 → 보험나이 = 만나이 + 1' : '경과일 &lt; 6개월 → 보험나이 = 만나이'}
@@ -884,7 +887,7 @@ function calculateInsuranceAge() {
 document.getElementById('birthInput').addEventListener('change', calculateInsuranceAge);
 document.getElementById('baseInput').addEventListener('change', calculateInsuranceAge);
 // Set default base date to today
-document.getElementById('baseInput').value = new Date().toISOString().split('T')[0];
+document.getElementById('baseInput').value = localYmd(new Date());
 </script>
 </body>
 </html>
