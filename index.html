@@ -4,382 +4,240 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>에즈금융서비스 ETMR</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     :root{
-      --bg:#f0f4f8;--card:#fff;--text:#1a202c;--sub:#64748b;
-      --border:#e2e8f0;--primary:#2563eb;--primary-light:#dbeafe;
-      --chrome:#4285f4;--edge:#0078d4;
-      --radius:14px;--shadow:0 1px 3px rgba(0,0,0,.06);
+      --bg:#f3f5f8;--card:#fff;--text:#17222f;--sub:#55606e;
+      --border:#d9dfe7;--line:#e8ecf1;--primary:#0762c8;--primary-dark:#054a99;--tint:#eaf2fc;
+      --star:#e09600;--head-h:64px;
     }
-    body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+    html{scroll-padding-top:calc(var(--head-h) + 16px)}
+    body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;word-break:keep-all}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit;color:inherit}
+    button{cursor:pointer}
+    :focus-visible{outline:3px solid rgba(7,98,200,.45);outline-offset:2px}
+    [hidden]{display:none!important}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 
     /* === HEADER === */
-    .header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
-    .header-inner{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
-    .logo-area{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
-    .logo-area span{font-weight:800;font-size:18px}
-    .logo-area small{color:var(--sub);font-weight:400;font-size:12px}
-    .header-links{display:flex;gap:8px}
-    .header-links a{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;border:1px solid var(--border);color:var(--sub);transition:.15s}
-    .header-links a:hover{border-color:var(--primary);color:var(--primary)}
-    .header-links a.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .header{background:#fff;border-bottom:2px solid var(--primary);position:sticky;top:0;z-index:100}
+    .header-inner{height:62px;display:flex;align-items:center;gap:24px}
+    .brand{font-size:19px;font-weight:800;white-space:nowrap}
+    .search{flex:1;max-width:400px;height:42px;padding:0 14px;border:1px solid #8b97a6;border-radius:6px;background:#fff}
+    .search::placeholder{color:#66717f}
+    .search:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(7,98,200,.18)}
+    .header-links{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:14px;font-weight:500;white-space:nowrap}
+    .header-links a:hover{color:var(--primary)}
+    .header-links .apply{background:var(--primary);color:#fff;font-weight:600;padding:8px 14px;border-radius:6px}
+    .header-links .apply:hover{background:var(--primary-dark);color:#fff}
 
-    /* === HERO === */
-    .hero{background:linear-gradient(135deg,#1e3a5f,#2563eb 60%,#3b82f6);padding:40px 20px;text-align:center;color:#fff}
-    .hero h1{font-size:26px;font-weight:800;margin-bottom:6px}
-    .hero p{font-size:14px;opacity:.85;margin-bottom:20px}
-    .search-wrap{max-width:480px;margin:0 auto;position:relative}
-    .search-wrap input{width:100%;padding:13px 44px 13px 18px;border:none;border-radius:50px;font-size:14px;font-family:inherit;background:rgba(255,255,255,.95);outline:none;box-shadow:0 4px 16px rgba(0,0,0,.12)}
-    .search-wrap input::placeholder{color:#94a3b8}
-    .search-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--primary)}
-
-    /* === BROWSER LEGEND === */
-    .legend{display:flex;justify-content:center;gap:20px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--border)}
-    .legend-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
-    .legend-dot{width:10px;height:10px;border-radius:50%}
-    .legend-dot.chrome{background:var(--chrome)}
-    .legend-dot.edge{background:var(--edge)}
+    /* === FREQUENTLY USED === */
+    .popular{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:16px;font-size:14px}
+    .popular strong{margin-right:4px}
+    .popular div{display:flex;gap:8px;flex-wrap:wrap}
+    .popular a{padding:5px 12px;background:#fff;border:1px solid var(--border);border-radius:6px;font-weight:500}
+    .popular a:hover{border-color:var(--primary);color:var(--primary)}
 
     /* === TABS === */
-    .tabs{position:sticky;top:52px;z-index:90;background:#fff;border-bottom:1px solid var(--border)}
-    .tabs-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
-    .tabs-inner::-webkit-scrollbar{display:none}
-    .tab{padding:12px 20px;font-size:14px;font-weight:500;color:var(--sub);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;white-space:nowrap;transition:.15s}
-    .tab:hover{color:var(--text)}
-    .tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
-    .tab .badge{font-size:11px;font-weight:700;background:var(--primary-light);color:var(--primary);padding:1px 7px;border-radius:10px;margin-left:4px}
-    .tab.active .badge{background:var(--primary);color:#fff}
+    .tabs{display:flex;gap:4px;margin-top:18px;border-bottom:2px solid var(--primary)}
+    .tab{padding:11px 20px;border:1px solid var(--border);border-bottom:none;border-radius:7px 7px 0 0;background:#e6eaf0;font-weight:600;white-space:nowrap}
+    .tab:hover{background:var(--tint)}
+    .tab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+    .tab .count{font-weight:500;font-size:13px;margin-left:3px}
 
-    /* === MAIN === */
-    .main{max-width:1200px;margin:0 auto;padding:24px 20px}
-    .section{display:none}
-    .section.active{display:block}
+    /* === COMPANY TABLE === */
+    .companies{width:100%;border-collapse:collapse;background:var(--card);box-shadow:0 0 0 1px var(--border)}
+    .companies th{position:sticky;top:var(--head-h);z-index:10;background:#e3edf9;font-size:14px;font-weight:600;padding:10px 6px;white-space:nowrap}
+    .companies td{height:50px;padding:4px 6px;text-align:center;border-top:1px solid var(--line);white-space:nowrap}
+    .companies th.c-name{text-align:left;padding-left:52px}
+    .companies td.c-name{text-align:left}
+    .companies tbody tr.row:hover{background:var(--tint)}
+    .name-cell{display:flex;align-items:center;gap:6px}
+    .star{width:38px;height:38px;border:none;background:none;font-size:20px;line-height:1;color:#7f8b99;flex-shrink:0}
+    .star:hover,.star.active{color:var(--star)}
+    .name-link{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600}
+    .name-link:hover{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+    .logo{width:92px;height:32px;display:flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0}
+    .logo img{max-width:88px;max-height:28px;object-fit:contain}
+    .cat{font-size:12px;font-weight:500;color:var(--sub)}
+    .num{font-variant-numeric:tabular-nums}
+    .none{color:#8a94a1}
+    .open-btn{display:inline-block;min-width:88px;padding:6px 10px;border-radius:5px;font-size:14px;font-weight:600;border:1px solid}
+    .open-btn.chrome{background:#fff4d9;border-color:#e6c36a;color:#704600}
+    .open-btn.edge{background:#e2f0fd;border-color:#8fc0ec;color:#084f94}
+    .open-btn:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+    .btn{display:inline-block;padding:5px 11px;border:1px solid var(--primary);border-radius:5px;background:#fff;color:var(--primary);font-size:14px;font-weight:500;white-space:nowrap}
+    .btn:hover,.btn[aria-expanded=true]{background:var(--primary);color:#fff}
+    .companies tr.addr td{height:auto;padding:12px 20px 12px 52px;text-align:left;white-space:normal;background:#f6f9fd;border-top:none}
+    .addr-line{display:flex;align-items:center;gap:12px}
+    .empty{padding:44px 20px;text-align:center;background:#fff;border:1px solid var(--border);border-top:none;color:var(--sub)}
+    .note{margin-top:10px;font-size:14px;color:var(--sub)}
 
-    /* === CARD GRID === */
-    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-
-    /* === COMPANY CARD === */
-    .company-card{
-      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-      padding:16px 12px;text-align:center;cursor:pointer;position:relative;
-      transition:all .2s;display:flex;flex-direction:column;align-items:center;
-    }
-    .company-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-2px);border-color:#cbd5e1}
-    .company-card.open{border-color:var(--primary);box-shadow:0 6px 20px rgba(37,99,235,.12)}
-
-    /* Browser indicator dot */
-    .browser-dot{
-      position:absolute;top:8px;left:8px;width:12px;height:12px;border-radius:50%;
-      border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.15);
-    }
-    .browser-dot.chrome{background:var(--chrome)}
-    .browser-dot.edge{background:var(--edge)}
-
-    /* Logo */
-    .card-logo{width:100%;height:56px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
-    .card-logo img{max-width:120px;max-height:48px;object-fit:contain}
-    .card-logo .fallback{font-size:14px;font-weight:700;color:var(--text)}
-
-    /* Name */
-    .card-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
-    .card-phone{font-size:11px;color:var(--sub);margin-bottom:8px}
-
-    /* Open button */
-    .card-link{
-      display:inline-flex;align-items:center;gap:4px;
-      padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;
-      text-decoration:none;transition:.15s;
-    }
-    .card-link.chrome-link{background:#e8f0fe;color:var(--chrome)}
-    .card-link.chrome-link:hover{background:#4285f4;color:#fff}
-    .card-link.edge-link{background:#e3f2fd;color:var(--edge)}
-    .card-link.edge-link:hover{background:#0078d4;color:#fff}
-
-    /* Expand area */
-    .card-detail{display:none;width:100%;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);text-align:left}
-    .company-card.open .card-detail{display:block}
-    .detail-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:12px}
-    .detail-label{color:var(--sub)}
-    .detail-value{font-weight:500}
-    .detail-value a{color:var(--primary);text-decoration:none}
-    .detail-value a:hover{text-decoration:underline}
-
-    /* More button */
-    .more-btn{
-      border:none;background:none;color:var(--sub);cursor:pointer;font-size:16px;
-      padding:2px 6px;border-radius:4px;transition:.15s;margin-top:4px;
-    }
-    .more-btn:hover{background:var(--primary-light);color:var(--primary)}
-
-    /* PDF button in detail */
-    .pdf-btn{
-      display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:5px 10px;
-      background:#fef3c7;color:#b45309;border-radius:6px;font-size:11px;font-weight:600;
-      text-decoration:none;transition:.15s;
-    }
-    .pdf-btn:hover{background:#f59e0b;color:#fff}
-
-    /* === LINKS SECTION === */
-    .links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-    .link-card{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);transition:.15s}
-    .link-card:hover{border-color:var(--primary);background:var(--primary-light)}
-    .link-icon{font-size:20px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:8px;flex-shrink:0}
-    .link-text{font-size:13px;font-weight:500}
-
-    /* === SECTION HEADER === */
-    .section-header{margin-bottom:16px}
-    .section-title{font-size:18px;font-weight:700;margin-bottom:4px}
-    .section-desc{font-size:13px;color:var(--sub)}
-    .section-group{margin-bottom:28px}
-    .group-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--primary-light)}
+    /* === WORK LINKS === */
+    .block-title{margin:40px 0 14px;font-size:20px;font-weight:700}
+    .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+    .panels.two{grid-template-columns:1fr 1fr}
+    .panel{background:#fff;border:1px solid var(--border)}
+    .panel h3{padding:11px 16px;background:#e3edf9;font-size:16px;font-weight:700}
+    .panel li{list-style:none;border-top:1px solid var(--line)}
+    .panel li:first-child{border-top:none}
+    .panel li a{display:block;padding:10px 16px}
+    .panel li a:hover{background:var(--tint);color:var(--primary)}
+    .panel li small{display:block;font-size:13px;color:var(--sub)}
+    .panel p,.panel .body{padding:14px 16px}
+    .panel p{border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+    .guide{padding:14px 16px 14px 34px}
+    .guide li{list-style:disc;border:none;padding:3px 0}
+    .panel h4{padding:12px 16px 4px;border-top:1px solid var(--line);font-size:15px}
 
     /* === CALCULATOR === */
-    .calc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:560px;margin:0 auto}
-    .calc-row{margin-bottom:16px}
-    .calc-label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
-    .calc-input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;outline:none;transition:.15s}
-    .calc-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
-    .calc-result{background:linear-gradient(135deg,#dbeafe,#e0f2fe);border-radius:12px;padding:20px;text-align:center;margin-top:8px}
-    .calc-result-age{font-size:42px;font-weight:800;color:var(--primary)}
-    .calc-result-unit{font-size:18px;font-weight:600;color:var(--primary);margin-left:4px}
-    .calc-result-detail{font-size:13px;color:var(--sub);margin-top:6px}
-    .calc-extra{margin-top:16px;padding:12px;background:var(--bg);border-radius:8px;font-size:12px;color:var(--sub);line-height:1.6}
-    .calc-extra strong{color:var(--text)}
-    .calc-info-box{background:#f0f9ff;border-left:3px solid var(--primary);padding:12px 14px;border-radius:6px;margin-top:20px;font-size:12px;color:var(--sub);line-height:1.6}
-    .calc-info-box strong{color:var(--text);font-size:13px}
+    .calc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .calc-label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+    .calc-input{width:100%;height:44px;padding:0 12px;border:1px solid #8b97a6;border-radius:6px;background:#fff}
+    .calc-result{margin-top:14px;padding:14px 16px;background:var(--tint);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+    .calc-result-age{font-size:34px;font-weight:800;color:var(--primary);line-height:1.2}
+    .calc-extra{font-size:14px;color:var(--sub);line-height:1.7}
+    .calc-extra:not(:empty){margin-top:14px}
+    details{margin-top:14px;font-size:14px;color:var(--sub)}
+    summary{cursor:pointer;font-weight:600;color:var(--text)}
+    details div{margin-top:8px}
 
-    /* === NO RESULTS === */
-    .no-results{display:none;text-align:center;padding:40px;color:var(--sub)}
-    .no-results.show{display:block}
+    .scroll-top{position:fixed;bottom:20px;right:20px;width:46px;height:46px;background:var(--primary);color:#fff;border:none;border-radius:50%;font-size:19px;display:none;z-index:50}
+    .scroll-top.show{display:block}
+    .footer{margin-top:44px;padding:24px 20px;background:#17222f;color:#d5dce5;font-size:14px;text-align:center}
 
-    /* === SCROLL TOP === */
-    .scroll-top{position:fixed;bottom:20px;right:20px;width:40px;height:40px;background:var(--primary);color:#fff;border:none;border-radius:50%;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:50}
-    .scroll-top.show{display:flex}
-
-    /* === FOOTER === */
-    .footer{text-align:center;padding:24px;color:var(--sub);font-size:12px;border-top:1px solid var(--border);margin-top:32px}
-
-    /* === CARD DETAIL EXTRAS === */
-    .mail-head{align-items:center}
-    .copy-btn{border:1px solid var(--border);background:#fff;color:var(--primary);font-size:11px;font-weight:600;padding:2px 9px;border-radius:6px;cursor:pointer;transition:.15s;white-space:nowrap}
-    .copy-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
-    .copy-btn.copied{background:var(--chrome);color:#fff;border-color:var(--chrome)}
-    .mail-addr{font-size:11px;color:var(--sub);line-height:1.45;margin:2px 0 6px;word-break:keep-all}
-    .detail-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-    .detail-actions .pdf-btn{margin-top:0}
-    .terms-btn{background:#ede9fe;color:#6d28d9}
-    .terms-btn:hover{background:#7c3aed;color:#fff}
-
-    /* === FAVORITE BUTTON === */
-    .fav-btn{position:absolute;top:6px;right:6px;border:none;background:none;cursor:pointer;font-size:18px;line-height:1;color:#cbd5e1;padding:2px;transition:.15s;z-index:2}
-    .fav-btn:hover{transform:scale(1.18)}
-    .fav-btn.active{color:#f59e0b}
-
-    /* === TOOLBAR (view toggle) === */
-    .toolbar{max-width:1200px;margin:0 auto;padding:14px 20px 0;display:flex;justify-content:flex-end}
-    .toolbar.hidden{display:none}
-    .view-toggle{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
-    .view-toggle .vt{border:none;background:none;padding:6px 13px;font-size:15px;cursor:pointer;color:var(--sub);transition:.15s;line-height:1}
-    .view-toggle .vt:hover{color:var(--text)}
-    .view-toggle .vt.active{background:var(--primary);color:#fff}
-
-    /* === POPULAR BAR === */
-    .popular-bar{max-width:1200px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .popular-bar.hidden{display:none}
-    .popular-label{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap}
-    .popular-chips{display:flex;gap:8px;flex-wrap:wrap}
-    .pop-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:#fff;border:1px solid var(--border);border-radius:50px;font-size:12px;font-weight:600;color:var(--primary);text-decoration:none;transition:.15s}
-    .pop-chip:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
-    .pop-chip .rank{font-size:11px;color:var(--sub)}
-    .pop-chip:hover .rank{color:rgba(255,255,255,.8)}
-
-    /* === LIST VIEW === */
-    body.view-list .card-grid{grid-template-columns:1fr;gap:8px}
-    body.view-list .company-card{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:10px 16px 10px 24px;gap:14px}
-    body.view-list .browser-dot{top:50%;left:8px;transform:translateY(-50%)}
-    body.view-list .fav-btn{top:50%;right:10px;transform:translateY(-50%)}
-    body.view-list .fav-btn:hover{transform:translateY(-50%) scale(1.18)}
-    body.view-list .card-logo{width:96px;height:40px;margin-bottom:0;flex-shrink:0;justify-content:flex-start;overflow:hidden}
-    body.view-list .card-logo img{max-height:32px;max-width:92px}
-    body.view-list .card-name{margin-bottom:0;font-size:14px;min-width:90px}
-    body.view-list .card-phone{margin-bottom:0}
-    body.view-list .card-link{margin-left:auto;margin-right:24px}
-    body.view-list .more-btn{margin-top:0}
-    body.view-list .card-detail{flex-basis:100%;order:10;margin-top:6px;padding-top:8px}
-
-    /* === RESPONSIVE === */
-    @media(max-width:640px){
-      .header-links{display:none}
-      .hero h1{font-size:20px}
-      .card-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-      .company-card{padding:12px 8px}
-      .card-logo img{max-height:36px}
-      .links-grid{grid-template-columns:1fr}
-      .tab{padding:10px 14px;font-size:13px}
+    /* === TABLET / MOBILE: each row becomes a compact card === */
+    @media(max-width:1180px){
+      :root{--head-h:112px}
+      .header-inner{height:110px;flex-wrap:wrap;gap:0 12px;align-content:center}
+      .search{order:3;flex:1 0 100%;max-width:none;margin-top:8px;font-size:16px}
+      .to-section{display:none}
+      .companies,.companies tbody{display:block;box-shadow:none;background:none}
+      .companies thead{display:none}
+      .companies tr.row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px;padding:10px 14px 14px;margin-top:10px;background:#fff;border:1px solid var(--border)}
+      .companies tbody tr.row:hover{background:#fff}
+      .companies td{display:block;height:auto;padding:0;border:none;text-align:left}
+      .companies td[data-label]::before{content:attr(data-label);display:block;font-size:13px;color:var(--sub)}
+      .companies td.c-name{grid-column:1/-2}
+      .companies td.c-open{grid-column:-2/-1;align-self:center;text-align:right}
+      .star{margin-left:-10px;width:44px;height:44px}
+      .companies tr.addr td{padding:12px 14px;border:1px solid var(--border);border-top:none}
+      .companies tr.addr:not([hidden]){display:block}
+      .btn{padding:8px 12px}
+      .open-btn{padding:9px 10px;text-align:center}
+      a.num{color:var(--primary);font-weight:500}
     }
+    @media(max-width:720px){
+      .wrap{padding:0 14px}
+      .header-links{gap:12px}
+      .header-links .apply{padding:7px 11px}
+      .brand{font-size:17px}
+      .tabs{gap:2px}
+      .tab{flex:1;padding:12px 1px;font-size:13.5px;letter-spacing:-.03em}
+      .tab .count{display:none}
+      .companies tr.row{grid-template-columns:repeat(6,1fr)}
+      .companies td{grid-column:span 3}
+      .companies td.c-name{grid-column:1/5}
+      .companies td.c-open{grid-column:5/7}
+      .companies td.c-pay{grid-column:1/-1}
+      .companies td.c-pay::before{display:inline;margin-right:10px}
+      .companies td.c-act{grid-column:span 2}
+      .companies td.c-act .btn{display:block;width:100%;text-align:center}
+      .companies td.c-act::before{display:none!important}
+      .companies td.blank{display:none}
+      .name-link{gap:8px;white-space:normal;line-height:1.3}
+      .logo{width:72px}
+      .logo img{max-width:70px}
+      .open-btn{min-width:80px;text-align:center}
+      .addr-line{flex-wrap:wrap}
+      .panels,.panels.two{grid-template-columns:1fr}
+      .panel li a{padding:12px 16px}
+    }
+    @media(prefers-reduced-motion:no-preference){a,button{transition:background-color .15s,color .15s,border-color .15s}}
   </style>
 </head>
 <body>
 
 <header class="header">
-  <div class="header-inner">
-    <a href="#" class="logo-area">
-      <span>에즈금융서비스 ETMR</span>
-      <small>영업지원 툴사이트</small>
-    </a>
-    <div class="header-links">
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdmhgk1gQFDp3rLyWvbRMR-knD_6KiBaWbylB9VvWC82ubtbw/viewform" target="_blank">오류수정 요청</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeQNilDOXdDTKuZnfJFgl8CYX1e6xodpriaaz0KPZSAssZEyQ/viewform" target="_blank" class="primary">면접신청</a>
-    </div>
+  <div class="wrap header-inner">
+    <h1 class="brand"><a href="./">에즈금융서비스 ETMR</a></h1>
+    <input type="search" id="search" class="search" aria-label="보험사 검색" placeholder="보험사 검색 (예: 삼성, KB, ㅎㅎ)">
+    <nav class="header-links">
+      <a class="to-section" href="#work">업무 바로가기</a>
+      <a class="to-section" href="#calc">보험나이 계산기</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdmhgk1gQFDp3rLyWvbRMR-knD_6KiBaWbylB9VvWC82ubtbw/viewform" target="_blank" rel="noopener">오류수정 요청</a>
+      <a class="apply" href="https://docs.google.com/forms/d/e/1FAIpQLSeQNilDOXdDTKuZnfJFgl8CYX1e6xodpriaaz0KPZSAssZEyQ/viewform" target="_blank" rel="noopener">면접신청</a>
+    </nav>
   </div>
 </header>
 
-<section class="hero">
-  <h1>보험사 전산 바로가기</h1>
-  <p>로고를 클릭하면 영업지원 전산으로 바로 이동합니다</p>
-  <div class="search-wrap">
-    <input type="text" id="search" placeholder="보험사명 검색 (예: 삼성, KB, 한화...)">
-    <span class="search-icon">&#128269;</span>
-  </div>
-</section>
-
-<div class="legend">
-  <div class="legend-item"><div class="legend-dot chrome"></div> Chrome 전용</div>
-  <div class="legend-item"><div class="legend-dot edge"></div> Edge 전용</div>
-</div>
-
-<nav class="tabs">
-  <div class="tabs-inner">
-    <button class="tab active" data-tab="damage" onclick="switchTab('damage')">손해보험 <span class="badge">13</span></button>
-    <button class="tab" data-tab="life" onclick="switchTab('life')">생명보험 <span class="badge">21</span></button>
-    <button class="tab" data-tab="mutual" onclick="switchTab('mutual')">공제조합 <span class="badge">5</span></button>
-    <button class="tab" data-tab="digital" onclick="switchTab('digital')">디지털/기타 <span class="badge">6</span></button>
-    <button class="tab" data-tab="fav" onclick="switchTab('fav')">&#11088; 즐겨찾기 <span class="badge" id="favBadge">0</span></button>
-    <button class="tab" data-tab="claims" onclick="switchTab('claims')">&#128209; 청구서</button>
-    <button class="tab" data-tab="calc" onclick="switchTab('calc')">&#129518; 계산기</button>
-    <button class="tab" data-tab="auto" onclick="switchTab('auto')">&#128664; 자동차</button>
-    <button class="tab" data-tab="edu" onclick="switchTab('edu')">&#128218; 교육</button>
-    <button class="tab" data-tab="links" onclick="switchTab('links')">영업모음</button>
-  </div>
-</nav>
-
-<div class="popular-bar hidden" id="popularBar">
-  <span class="popular-label">&#128293; 자주 쓰는 전산</span>
-  <div class="popular-chips" id="popularChips"></div>
-</div>
-
-<div class="toolbar hidden" id="toolbar">
-  <div class="view-toggle">
-    <button class="vt active" data-view="grid" onclick="setView('grid')" title="그리드 보기">&#9638;</button>
-    <button class="vt" data-view="list" onclick="setView('list')" title="리스트 보기">&#9636;</button>
-  </div>
-</div>
-
-<main class="main">
-  <div class="section" id="sec-fav"><div class="card-grid" id="grid-fav"></div><div class="no-results" id="nr-fav"><p>&#11088; 별표를 눌러 자주 쓰는 보험사를 즐겨찾기에 담아보세요</p></div></div>
-  <div class="section active" id="sec-damage"><div class="card-grid" id="grid-damage"></div><div class="no-results" id="nr-damage"><p>검색 결과가 없습니다</p></div></div>
-  <div class="section" id="sec-life"><div class="card-grid" id="grid-life"></div><div class="no-results" id="nr-life"><p>검색 결과가 없습니다</p></div></div>
-  <div class="section" id="sec-mutual"><div class="card-grid" id="grid-mutual"></div><div class="no-results" id="nr-mutual"><p>검색 결과가 없습니다</p></div></div>
-  <div class="section" id="sec-digital"><div class="card-grid" id="grid-digital"></div><div class="no-results" id="nr-digital"><p>검색 결과가 없습니다</p></div></div>
-
-  <!-- 청구서 PDF 모음 -->
-  <div class="section" id="sec-claims">
-    <div class="section-header">
-      <div class="section-title">&#128209; 보험금 청구서 PDF 다운로드</div>
-      <div class="section-desc">각 보험사 공식 청구서 양식 · 현장에서 바로 전달 가능</div>
-    </div>
-    <div class="calc-info-box" style="margin-bottom:20px">
-      <strong>청구 안내</strong><br>
-      · 진단서/소견서, 진료비 영수증, 세부내역서는 원본 또는 사본 제출<br>
-      · 100만원 이상은 보험사 지정 서류 필요<br>
-      · 수령 계좌는 피보험자/계약자 본인 계좌 원칙<br>
-      · 청구권 소멸시효 사고일로부터 3년
-    </div>
-    <div class="section-group">
-      <div class="group-title">손해보험</div>
-      <div class="links-grid" id="grid-claims-damage"></div>
-    </div>
-    <div class="section-group">
-      <div class="group-title">생명보험</div>
-      <div class="links-grid" id="grid-claims-life"></div>
-    </div>
-    <div class="section-group">
-      <div class="group-title">공제</div>
-      <div class="links-grid" id="grid-claims-mutual"></div>
-    </div>
-    <div class="section-group">
-      <div class="group-title">&#128054; 펫보험 청구서</div>
-      <div class="links-grid" id="grid-claims-pet"></div>
-    </div>
+<main class="wrap">
+  <div class="popular" id="popularBar" hidden>
+    <strong>자주 쓰는 전산</strong>
+    <div id="popularChips"></div>
   </div>
 
-  <!-- 계산기 (보험나이) -->
-  <div class="section" id="sec-calc">
-    <div class="section-header">
-      <div class="section-title">&#129518; 보험나이 계산기</div>
-      <div class="section-desc">만 나이 + 직전 생일로부터 6개월 경과 여부로 자동 계산</div>
-    </div>
-    <div class="calc-card">
-      <div class="calc-row">
-        <label class="calc-label" for="birthInput">생년월일</label>
-        <input type="date" class="calc-input" id="birthInput">
-      </div>
-      <div class="calc-row">
-        <label class="calc-label" for="baseInput">기준일 (보통 계약일)</label>
-        <input type="date" class="calc-input" id="baseInput">
-      </div>
-      <div class="calc-result" id="calcResult">
-        <div>
-          <span class="calc-result-age" id="resultAge">-</span>
-          <span class="calc-result-unit">세</span>
+  <div class="tabs" id="tabs">
+    <button class="tab" data-tab="fav">즐겨찾기 <span class="count" id="favCount"></span></button>
+    <button class="tab" data-tab="damage">손해보험 <span class="count">13</span></button>
+    <button class="tab" data-tab="life">생명보험 <span class="count">21</span></button>
+    <button class="tab" data-tab="mutual">공제조합 <span class="count">5</span></button>
+    <button class="tab" data-tab="digital">디지털/기타 <span class="count">6</span></button>
+  </div>
+  <table class="companies" id="companies"></table>
+  <p class="empty" id="empty" hidden></p>
+  <p class="note">전산은 지금 쓰는 브라우저에서 열립니다. Edge 표시 보험사는 Edge에서 이 사이트를 열고 눌러주세요.</p>
+
+  <h2 class="block-title" id="work">업무 바로가기</h2>
+  <div class="panels">
+    <section class="panel"><h3>자동차보험</h3><ul id="grid-auto"></ul></section>
+    <section class="panel"><h3>영업 자료</h3><ul id="grid-links"></ul></section>
+    <section class="panel">
+      <h3>교육 · 자격</h3><ul id="grid-edu"></ul>
+      <p>법정 의무 교육은 보험연수원(KIT)과 협회 e-Campus에서 이수할 수 있습니다. 시행령 개정과 시험 일정 변경은 협회 공지사항을 참고하세요.</p>
+    </section>
+  </div>
+
+  <h2 class="block-title" id="calc">보험나이 계산 · 청구 안내</h2>
+  <div class="panels two">
+    <section class="panel">
+      <h3>보험나이 계산기</h3>
+      <div class="body">
+        <div class="calc-row">
+          <div><label class="calc-label" for="birthInput">생년월일</label><input type="date" class="calc-input" id="birthInput"></div>
+          <div><label class="calc-label" for="baseInput">기준일 (보통 계약일)</label><input type="date" class="calc-input" id="baseInput"></div>
         </div>
-        <div class="calc-result-detail" id="resultDetail">생년월일과 기준일을 입력하세요</div>
+        <div class="calc-result" aria-live="polite">
+          <span class="calc-result-age"><span id="resultAge">-</span>세</span>
+          <span id="resultDetail">생년월일과 기준일을 입력하세요</span>
+        </div>
+        <div class="calc-extra" id="calcExtra"></div>
+        <details>
+          <summary>보험나이란?</summary>
+          <div>보험료·가입한도 산정 시 사용하는 나이입니다. 보험업감독규정과 표준약관에 따라, 계약일 시점의 만 나이를 기준으로 직전 생일로부터 6개월이 지났으면 한 살을 더하고, 그렇지 않으면 만 나이를 그대로 씁니다.</div>
+          <div>예시: 1990년 1월 1일생이 2026년 8월 1일에 가입하면 만 36세이고, 직전 생일(2026-01-01)에서 7개월이 지나 보험나이는 37세입니다.</div>
+        </details>
       </div>
-      <div class="calc-extra" id="calcExtra"></div>
-      <div class="calc-info-box">
-        <strong>보험나이란?</strong><br>
-        보험료·가입한도 산정 시 사용하는 나이입니다. 보험업감독규정과 표준약관에 따라,
-        계약일 시점의 만 나이를 기준으로 직전 생일로부터 6개월이 지났으면 한 살을 더하고,
-        그렇지 않으면 만 나이를 그대로 씁니다.<br><br>
-        <strong>예시</strong><br>
-        1990년 1월 1일생이 2026년 8월 1일에 가입 → 만 36세, 직전 생일(2026-01-01)에서
-        7개월 경과 → <strong>보험나이 37세</strong>
-      </div>
-    </div>
+    </section>
+    <section class="panel">
+      <h3>보험금 청구 안내</h3>
+      <ul class="guide">
+        <li>진단서/소견서, 진료비 영수증, 세부내역서는 원본 또는 사본 제출</li>
+        <li>100만원 이상은 보험사 지정 서류 필요</li>
+        <li>수령 계좌는 피보험자/계약자 본인 계좌 원칙</li>
+        <li>청구권 소멸시효 사고일로부터 3년</li>
+      </ul>
+      <h4>펫보험 청구서</h4>
+      <ul id="grid-pet"></ul>
+    </section>
   </div>
-
-  <!-- 자동차보험 실무 -->
-  <div class="section" id="sec-auto">
-    <div class="section-header">
-      <div class="section-title">&#128664; 자동차보험 실무 도구</div>
-      <div class="section-desc">비교견적 · 과실비율 · 할인할증 · 합의금 관련 공식 사이트</div>
-    </div>
-    <div class="links-grid" id="grid-auto"></div>
-  </div>
-
-  <!-- 교육자료 -->
-  <div class="section" id="sec-edu">
-    <div class="section-header">
-      <div class="section-title">&#128218; 교육 · 자격 자료실</div>
-      <div class="section-desc">협회 · 연수원 · 감독원 공식 출처만 큐레이션</div>
-    </div>
-    <div class="links-grid" id="grid-edu"></div>
-    <div class="calc-info-box">
-      <strong>등록 · 보수교육 안내</strong><br>
-      각 보험사 · 대리점 소속 설계사의 법정 의무 교육은 <strong>보험연수원(KIT)</strong>과
-      <strong>협회 e-Campus</strong>를 통해 이수할 수 있습니다.
-      시행령 개정 · 시험 일정 변경은 협회 공지사항을 참고하세요.
-    </div>
-  </div>
-
-  <div class="section" id="sec-links"><div class="links-grid" id="grid-links"></div></div>
 </main>
 
 <footer class="footer">&copy; 2025 에즈금융서비스 퍼스트지점. All rights reserved.</footer>
-<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+<button class="scroll-top" id="scrollTop" aria-label="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
 
 <script>
 // ====== DATA ======
@@ -784,7 +642,7 @@ const PET_CLAIMS = [
   {n:"현대해상 펫보험",u:"claim-forms/hyundai-pet.pdf",i:"&#128054;"},
 ];
 
-// ====== 초성 검색 ======
+// ====== Initial-consonant search ======
 const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 function getCho(s) {
   let r = '';
@@ -796,108 +654,119 @@ function getCho(s) {
   return r;
 }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
+const $ = id => document.getElementById(id);
 
-// ====== 즐겨찾기 / 자주쓰는 전산 상태 ======
+// ====== State (same localStorage keys as before, so saved data survives) ======
+const CAT_NAMES = {damage: '손해보험', life: '생명보험', mutual: '공제조합', digital: '디지털/기타'};
 let FAVS = JSON.parse(localStorage.getItem('az_favs') || '[]');
-function saveFavs() { localStorage.setItem('az_favs', JSON.stringify(FAVS)); }
+let currentTab = 'damage';
 
-// ====== 등기우편 주소 복사 ======
-function copyAddr(btn) {
-  const t = btn.dataset.copy || '';
-  const done = () => { const o = btn.textContent; btn.textContent = '복사됨!'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = o; btn.classList.remove('copied'); }, 1200); };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(t).then(done).catch(() => { fallbackCopy(t); done(); });
-  } else { fallbackCopy(t); done(); }
-}
-function fallbackCopy(t) {
-  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta);
+// ====== Company table ======
+const NUM_COLS = [
+  {k: 'tel', t: '고객센터'},
+  {k: 'incall', t: '인콜 모니터링'},
+  {k: 'help', t: '전산 헬프데스크'},
+  {k: 'fax', t: '청구 팩스'},
+];
+const CARDPAY_SHORT = {'초회, 계속분': '초회·계속', '해당사항 없음': '없음'};
+const isTouch = matchMedia('(hover: none)').matches;
+
+function numCell(d, col) {
+  const v = d[col.k];
+  if (!v || v === '-') return `<td class="blank" data-label="${col.t}"><span class="none">–</span></td>`;
+  // Tap-to-call on touch devices only; plain selectable text on desktop
+  const num = isTouch && col.k !== 'fax'
+    ? `<a class="num" href="tel:${v.split('~')[0]}">${v}</a>`
+    : `<span class="num">${v}</span>`;
+  return `<td data-label="${col.t}">${num}</td>`;
 }
 
-// ====== RENDER ======
-function renderCard(d) {
-  const bc = d.b === 'edge' ? 'edge' : 'chrome';
-  const lc = d.b === 'edge' ? 'edge-link' : 'chrome-link';
-  const bLabel = d.b === 'edge' ? 'Edge' : 'Chrome';
-  const pdfLabel = d.pdfLabel || '청구서 PDF';
-  const fav = FAVS.includes(d.n);
+function actionCell(html) {
+  return html ? `<td class="c-act">${html}</td>` : '<td class="c-act blank"><span class="none">–</span></td>';
+}
+
+function renderRow(d, cols, showPdf, showCat) {
   const det = DETAIL[d.n] || {};
-  return `<div class="company-card" data-name="${d.n}" data-cho="${getCho(d.n).toLowerCase()}" data-cat="${d.c}">
-    <div class="browser-dot ${bc}" title="${bLabel} 전용"></div>
-    <button class="fav-btn ${fav ? 'active' : ''}" data-fav-name="${d.n}" onclick="event.stopPropagation();toggleFav('${d.n}')" title="즐겨찾기">${fav ? '★' : '☆'}</button>
-    <div class="card-logo">
-      <img src="${d.logo}" alt="${d.n}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=fallback>${d.n}</div>'">
-    </div>
-    <div class="card-name">${d.n}</div>
-    <div class="card-phone">${d.tel}</div>
-    <a class="card-link ${lc}" href="${d.l}" target="_blank" rel="noopener" onclick="event.stopPropagation();trackClick('${d.n}')">
-      ${bLabel}로 열기 &#8594;
-    </a>
-    <button class="more-btn" onclick="event.stopPropagation();this.closest('.company-card').classList.toggle('open')" title="상세정보">&#8943;</button>
-    <div class="card-detail">
-      ${d.incall && d.incall !== '-' ? `<div class="detail-row"><span class="detail-label">인콜모니터링</span><span class="detail-value">${d.incall}</span></div>` : ''}
-      ${d.help && d.help !== '-' ? `<div class="detail-row"><span class="detail-label">전산헬프데스크</span><span class="detail-value">${d.help}</span></div>` : ''}
-      ${d.fax && d.fax !== '-' ? `<div class="detail-row"><span class="detail-label">팩스</span><span class="detail-value">${d.fax}</span></div>` : ''}
-      ${det.cardpay ? `<div class="detail-row"><span class="detail-label">카드납</span><span class="detail-value">${det.cardpay}</span></div>` : ''}
-      ${det.mail ? `<div class="detail-row mail-head"><span class="detail-label">등기우편</span><button class="copy-btn" data-copy="${esc(det.mail)}" onclick="event.stopPropagation();copyAddr(this)">복사</button></div><div class="mail-addr">${det.mail}</div>` : ''}
-      <div class="detail-actions">
-        ${d.pdf ? `<a class="pdf-btn" href="${d.pdf}" target="_blank" rel="noopener" onclick="event.stopPropagation()">&#128209; ${pdfLabel}</a>` : ''}
-        ${det.terms ? `<a class="pdf-btn terms-btn" href="${det.terms}" target="_blank" rel="noopener" onclick="event.stopPropagation()">&#128203; 약관</a>` : ''}
-      </div>
-    </div>
-  </div>`;
+  const fav = FAVS.includes(d.n);
+  const browser = d.b === 'edge' ? 'Edge' : 'Chrome';
+  const link = `href="${d.l}" target="_blank" rel="noopener" onclick="trackClick('${d.n}')"`;
+  const pay = CARDPAY_SHORT[det.cardpay] || det.cardpay;
+  const pdf = d.pdf ? `<a class="btn" href="${d.pdf}" target="_blank" rel="noopener" title="${d.pdfLabel || '청구서 PDF'}">청구서</a>` : '';
+  const terms = det.terms ? `<a class="btn" href="${esc(det.terms)}" target="_blank" rel="noopener">약관</a>` : '';
+  const mail = det.mail ? '<button class="btn" aria-expanded="false" onclick="toggleAddr(this)">주소</button>' : '';
+  return `<tr class="row">
+    <td class="c-name"><div class="name-cell">
+      <button class="star ${fav ? 'active' : ''}" aria-pressed="${fav}" aria-label="${d.n} 즐겨찾기" onclick="toggleFav('${d.n}')">${fav ? '★' : '☆'}</button>
+      <a class="name-link" ${link}><span class="logo"><img src="${d.logo}" alt="" onerror="this.remove()"></span><span>${d.n}${showCat ? `<br><span class="cat">${CAT_NAMES[d.c]}</span>` : ''}</span></a>
+    </div></td>
+    <td class="c-open"><a class="open-btn ${d.b}" ${link} aria-label="${d.n} 전산 열기 (${browser})">${browser} ↗</a></td>
+    ${cols.map(c => numCell(d, c)).join('')}
+    <td data-label="카드납" class="c-pay${pay ? "" : " blank"}">${pay && pay !== '없음' ? pay : `<span class="none">${pay || '–'}</span>`}</td>
+    ${actionCell(terms)}${showPdf ? actionCell(pdf) : ''}${actionCell(mail)}
+  </tr>${det.mail ? `<tr class="addr" hidden><td colspan="${cols.length + (showPdf ? 6 : 5)}"><div class="addr-line"><strong>등기우편</strong><span>${det.mail}</span><button class="btn" data-copy="${esc(det.mail)}" onclick="copyAddr(this)">복사</button></div></td></tr>` : ''}`;
 }
 
-function renderLinkCard(l) {
-  const desc = l.d ? `<div style="font-size:11px;color:var(--sub);margin-top:2px">${l.d}</div>` : '';
-  return `<a class="link-card" href="${l.u}" target="_blank" rel="noopener">
-    <div class="link-icon">${l.i}</div>
-    <div><div class="link-text">${l.n}</div>${desc}</div>
-  </a>`;
+function matches(d, q) {
+  const name = d.n.toLowerCase();
+  return name.includes(q) || name.includes(q.replace('손보', '손해보험')) || getCho(name).includes(q);
 }
 
-function renderClaimCard(d) {
-  if (!d.pdf) return '';
-  const label = d.pdfLabel || 'PDF 다운로드';
-  return `<a class="link-card" href="${d.pdf}" target="_blank" rel="noopener">
-    <div class="link-icon">&#128209;</div>
-    <div>
-      <div class="link-text">${d.n}</div>
-      <div style="font-size:11px;color:var(--sub);margin-top:2px">${label} · ${d.tel}${d.fax && d.fax !== '-' ? ' · FAX ' + d.fax : ''}</div>
-    </div>
-  </a>`;
+function render() {
+  const q = $('search').value.trim().toLowerCase();
+  // Searching looks through every category; otherwise show the selected tab
+  const list = C
+    .filter(d => q ? matches(d, q) : currentTab === 'fav' ? FAVS.includes(d.n) : d.c === currentTab)
+    .sort((a, b) => a.n.localeCompare(b.n, 'ko'));
+  // Drop columns that are empty for every listed company
+  const cols = NUM_COLS.filter(c => list.some(d => d[c.k] && d[c.k] !== '-'));
+  const showPdf = list.some(d => d.pdf);
+  const showCat = !!q || currentTab === 'fav';
+
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = !q && t.dataset.tab === currentTab;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-pressed', on);
+  });
+  $('favCount').textContent = FAVS.length;
+  $('companies').hidden = !list.length;
+  $('companies').innerHTML = `<thead><tr>
+    <th class="c-name">보험사 (가나다순)</th><th>전산 열기</th>
+    ${cols.map(c => `<th>${c.t}</th>`).join('')}
+    <th>카드납</th><th>약관</th>${showPdf ? '<th>청구서</th>' : ''}<th>등기우편</th>
+  </tr></thead><tbody>${list.map(d => renderRow(d, cols, showPdf, showCat)).join('')}</tbody>`;
+  $('empty').hidden = !!list.length;
+  $('empty').textContent = q
+    ? '검색 결과가 없습니다'
+    : '보험사 이름 앞의 별표를 누르면 여기에 모입니다';
 }
 
-// ====== 즐겨찾기 ======
+$('tabs').addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (!tab) return;
+  currentTab = tab.dataset.tab;
+  $('search').value = '';
+  render();
+});
+$('search').addEventListener('input', () => {
+  if (window.scrollY > $('tabs').offsetTop) window.scrollTo(0, 0);
+  render();
+});
+
+function toggleAddr(btn) {
+  const row = btn.closest('tr').nextElementSibling;
+  row.hidden = !row.hidden;
+  btn.setAttribute('aria-expanded', !row.hidden);
+}
+
+// ====== Favorites ======
 function toggleFav(name) {
   const idx = FAVS.indexOf(name);
   if (idx >= 0) FAVS.splice(idx, 1); else FAVS.push(name);
-  saveFavs();
-  const on = FAVS.includes(name);
-  document.querySelectorAll('.fav-btn').forEach(b => {
-    if (b.dataset.favName === name) {
-      b.classList.toggle('active', on);
-      b.textContent = on ? '★' : '☆';
-    }
-  });
-  renderFav();
-  updateFavBadge();
-}
-function updateFavBadge() {
-  document.getElementById('favBadge').textContent = FAVS.length;
-}
-function renderFav() {
-  const grid = document.getElementById('grid-fav');
-  const nr = document.getElementById('nr-fav');
-  const favCards = C.filter(d => FAVS.includes(d.n));
-  grid.innerHTML = favCards.map(renderCard).join('');
-  nr.classList.toggle('show', favCards.length === 0);
-  if (currentTab === 'fav') filter();
+  localStorage.setItem('az_favs', JSON.stringify(FAVS));
+  render();
 }
 
-// ====== 자주 쓰는 전산 (로컬 클릭 집계) ======
+// ====== Frequently used (local click count) ======
 function trackClick(name) {
   const clicks = JSON.parse(localStorage.getItem('az_clicks') || '{}');
   clicks[name] = (clicks[name] || 0) + 1;
@@ -911,113 +780,42 @@ function renderPopular() {
     .slice(0, 5)
     .map(([name]) => C.find(d => d.n === name))
     .filter(Boolean);
-  const chips = document.getElementById('popularChips');
-  chips.innerHTML = top.map((d, i) =>
-    `<a class="pop-chip" href="${d.l}" target="_blank" rel="noopener" onclick="trackClick('${d.n}')"><span class="rank">${i + 1}</span> ${d.n}</a>`
+  $('popularChips').innerHTML = top.map(d =>
+    `<a href="${d.l}" target="_blank" rel="noopener" onclick="trackClick('${d.n}')">${d.n}</a>`
   ).join('');
-  hasPopular = top.length > 0;
-  updateChrome();
+  $('popularBar').hidden = !top.length;
 }
 
-// ====== 그리드 / 리스트 보기 ======
-function setView(v) {
-  document.body.classList.toggle('view-list', v === 'list');
-  localStorage.setItem('az_view', v);
-  document.querySelectorAll('.vt').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+// ====== Copy mailing address ======
+function copyAddr(btn) {
+  const t = btn.dataset.copy || '';
+  const done = () => { btn.textContent = '복사됨'; setTimeout(() => { btn.textContent = '복사'; }, 1200); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done).catch(() => { fallbackCopy(t); done(); });
+  } else { fallbackCopy(t); done(); }
+}
+function fallbackCopy(t) {
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
 }
 
-// ====== 상단 바(자주쓰는/뷰토글) 표시 제어 ======
-const COMPANY_TABS = ['fav', 'damage', 'life', 'mutual', 'digital'];
-let hasPopular = false;
-function updateChrome() {
-  const isCompany = COMPANY_TABS.includes(currentTab);
-  document.getElementById('toolbar').classList.toggle('hidden', !isCompany);
-  document.getElementById('popularBar').classList.toggle('hidden', !(isCompany && hasPopular));
+// ====== Work links ======
+function renderLink(l) {
+  return `<li><a href="${l.u}" target="_blank" rel="noopener">${l.n}${l.d ? `<small>${l.d}</small>` : ''}</a></li>`;
 }
+$('grid-auto').innerHTML = AUTO_LINKS.map(renderLink).join('');
+$('grid-links').innerHTML = LINKS.map(renderLink).join('');
+$('grid-edu').innerHTML = EDU_LINKS.map(renderLink).join('');
+$('grid-pet').innerHTML = PET_CLAIMS.map(renderLink).join('');
 
-// ====== TABS ======
-let currentTab = 'damage';
-function switchTab(tab) {
-  currentTab = tab;
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
-  document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
-  if (tab === 'fav') renderFav();
-  updateChrome();
-  filter();
-}
-
-// ====== SEARCH ======
-document.getElementById('search').addEventListener('input', filter);
-function filter() {
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  ['fav','damage','life','mutual','digital'].forEach(cat => {
-    const grid = document.getElementById('grid-' + cat);
-    const nr = document.getElementById('nr-' + cat);
-    let vis = 0;
-    grid.querySelectorAll('.company-card').forEach(c => {
-      const match = !q || c.dataset.name.toLowerCase().includes(q) || (c.dataset.cho || '').includes(q);
-      c.style.display = match ? '' : 'none';
-      if (match) vis++;
-    });
-    if (cat === 'fav') {
-      // 즐겨찾기 탭: 검색결과 0이고 즐겨찾기가 비었으면 안내, 검색 중 0이면 결과없음
-      nr.classList.toggle('show', vis === 0);
-      nr.querySelector('p').textContent = (FAVS.length === 0)
-        ? '⭐ 별표를 눌러 자주 쓰는 보험사를 즐겨찾기에 담아보세요'
-        : '검색 결과가 없습니다';
-    } else {
-      nr.classList.toggle('show', vis === 0 && q.length > 0);
-    }
-  });
-  // Auto-switch tab if no results in current (보험사 탭 내에서만)
-  const companyTabs = ['damage','life','mutual','digital'];
-  if (q && companyTabs.includes(currentTab)) {
-    const cur = document.querySelectorAll('#grid-' + currentTab + ' .company-card:not([style*="none"])').length;
-    if (cur === 0) {
-      for (const cat of companyTabs) {
-        if (document.querySelectorAll('#grid-' + cat + ' .company-card:not([style*="none"])').length > 0) {
-          switchTab(cat); break;
-        }
-      }
-    }
-  }
-}
-
-// ====== SCROLL TOP ======
 window.addEventListener('scroll', () => {
-  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  $('scrollTop').classList.toggle('show', window.scrollY > 300);
 }, {passive: true});
 
-// ====== INIT ======
-['damage','life','mutual','digital'].forEach(cat => {
-  document.getElementById('grid-' + cat).innerHTML = C.filter(d => d.c === cat).map(renderCard).join('');
-});
-document.getElementById('grid-links').innerHTML = LINKS.map(renderLinkCard).join('');
-
-// 즐겨찾기 · 자주쓰는 전산 · 보기모드 초기화
-updateFavBadge();
-renderFav();
+render();
 renderPopular();
-setView(localStorage.getItem('az_view') || 'grid');
-updateChrome();
-
-// 청구서 PDF 섹션 렌더링
-document.getElementById('grid-claims-damage').innerHTML =
-  C.filter(d => d.c === 'damage' && d.pdf).map(renderClaimCard).join('');
-document.getElementById('grid-claims-life').innerHTML =
-  C.filter(d => d.c === 'life' && d.pdf).map(renderClaimCard).join('');
-document.getElementById('grid-claims-mutual').innerHTML =
-  C.filter(d => d.c === 'mutual' && d.pdf).map(renderClaimCard).join('');
-document.getElementById('grid-claims-pet').innerHTML = PET_CLAIMS.map(p =>
-  `<a class="link-card" href="${p.u}" target="_blank" rel="noopener">
-    <div class="link-icon">${p.i}</div>
-    <div><div class="link-text">${p.n}</div><div style="font-size:11px;color:var(--sub);margin-top:2px">PDF 다운로드</div></div>
-  </a>`
-).join('');
-
-// 자동차 · 교육 섹션 렌더링
-document.getElementById('grid-auto').innerHTML = AUTO_LINKS.map(renderLinkCard).join('');
-document.getElementById('grid-edu').innerHTML = EDU_LINKS.map(renderLinkCard).join('');
 
 // ====== 보험나이 계산기 ======
 function calculateInsuranceAge() {
